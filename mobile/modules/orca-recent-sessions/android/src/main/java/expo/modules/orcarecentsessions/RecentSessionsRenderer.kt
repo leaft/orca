@@ -60,6 +60,10 @@ internal object RecentSessionsRenderer {
       listOf(caption, context.getString(R.string.orca_recent_partial))
         .filter { it.isNotEmpty() }.joinToString(" · ")
     } else caption
+    // The launcher inflates XML in its own locale, which can differ from Orca's.
+    views.setTextViewText(R.id.recent_heading_title, context.getString(R.string.orca_recent_title))
+    views.setTextViewText(R.id.recent_all, context.getString(R.string.orca_recent_all))
+    views.setContentDescription(R.id.recent_refresh, context.getString(R.string.orca_recent_refresh))
     views.setTextViewText(R.id.recent_sync, subtitle)
     views.setTextViewText(R.id.recent_empty, context.getString(when {
       partial || at == 0L -> R.string.orca_recent_open

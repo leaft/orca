@@ -6,7 +6,7 @@
     android:orientation="horizontal" android:gravity="center_vertical">
     <LinearLayout android:id="@+id/recent_heading" android:layout_width="0dp"
       android:layout_weight="1" android:layout_height="wrap_content" android:orientation="vertical">
-      <TextView android:layout_width="match_parent" android:layout_height="wrap_content"
+      <TextView android:id="@+id/recent_heading_title" android:layout_width="match_parent" android:layout_height="wrap_content"
         android:text="@string/orca_recent_title" android:textColor="@color/orca_recent_text"
         android:textStyle="bold" android:textSize="14sp" />
       <TextView android:id="@+id/recent_sync" android:layout_width="match_parent"
