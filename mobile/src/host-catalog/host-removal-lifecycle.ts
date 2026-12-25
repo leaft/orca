@@ -1,3 +1,4 @@
+import { setWidgetHostBlocked } from '../../modules/orca-recent-sessions/src'
 import { forgetHostInstallation } from '../host-descriptors/direct-pairing-installations'
 import type { QueryClient } from '@tanstack/react-query'
 import { discardConnectionLogs } from '../diagnostics/connection/persisted-connection-log-store'
@@ -32,6 +33,7 @@ export async function removeHostAndCloseClient(
     throw error
   }
   forgetHostClient(hostId)
+  setWidgetHostBlocked(hostId, true)
   forgetHostDescriptor(hostId)
   forgetHostInstallation(hostId)
   // Before the wipe, so nothing this world still holds is written back after it.

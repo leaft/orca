@@ -17,6 +17,7 @@ module.exports = function withAndroidDeviceTransferRules(config) {
           '<data-extraction-rules>',
           '  <device-transfer>',
           '    <exclude domain="file" path="mobile-web/"/>',
+          '    <exclude domain="sharedpref" path="orca-recent-sessions.xml"/>',
           '  </device-transfer>',
           '</data-extraction-rules>',
           ''

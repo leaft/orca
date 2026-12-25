@@ -53,9 +53,15 @@ const SEARCH_DEBOUNCE_MS = 250
 
 const NO_GROUPS: ReadonlySet<string> = new Set()
 
+// View all keeps the saved grouping without applying filters from a previous visit.
+async function loadUnfilteredAgentListView() {
+  return { ...(await loadAgentListView()), unreadOnly: false, showWorkers: true }
+}
+
 /** The Sessions tab: every agent's session, or every workspace, on every paired computer. */
 export function MobileHomeAgentsTab(props: {
   data: MobileHomeData
+  fromWidget?: boolean
   handlers: AgentListRowHandlers
   /** The tab is showing; a hidden tab keeps its list but drops its bar. */
   active: boolean
@@ -74,7 +80,7 @@ export function MobileHomeAgentsTab(props: {
   const hosts = data.sortedHosts
   const stored = useSerializedStoredState(
     DEFAULT_AGENT_LIST_VIEW,
-    loadAgentListView,
+    props.fromWidget ? loadUnfilteredAgentListView : loadAgentListView,
     saveAgentListView
   )
   const { refresh } = stored

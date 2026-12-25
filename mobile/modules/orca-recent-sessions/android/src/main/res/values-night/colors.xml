@@ -1,0 +1,5 @@
+<resources>
+  <color name="orca_recent_card">#171717</color>
+  <color name="orca_recent_text">#f0f0f0</color>
+  <color name="orca_recent_muted">#acacac</color>
+</resources>

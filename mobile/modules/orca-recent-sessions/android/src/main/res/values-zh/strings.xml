@@ -1,0 +1,20 @@
+<resources>
+  <string name="orca_recent_name">Orca · 近期会话</string>
+  <string name="orca_recent_title">近期会话</string>
+  <string name="orca_recent_open">打开 Orca 加载会话</string>
+  <string name="orca_recent_empty">暂无近期会话</string>
+  <string name="orca_recent_partial">部分电脑暂时不可用</string>
+  <string name="orca_recent_as_of">更新于 %1$s</string>
+  <string name="orca_recent_last">已过期 · %1$s</string>
+  <string name="orca_recent_refresh">打开 Orca 并刷新</string>
+  <string name="orca_recent_all">查看全部</string>
+  <string name="orca_recent_waiting">● 等待处理</string>
+  <string name="orca_recent_working">运行中</string>
+  <string name="orca_recent_done">已完成</string>
+  <string name="orca_recent_failed">失败</string>
+  <string name="orca_recent_idle">空闲</string>
+  <string name="orca_recent_offline">离线</string>
+  <string name="orca_recent_stale">已过期</string>
+  <string name="orca_recent_interrupted">已中断</string>
+  <string name="orca_recent_unknown">无法确认</string>
+</resources>

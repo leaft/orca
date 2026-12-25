@@ -1,0 +1,20 @@
+<resources>
+  <string name="orca_recent_name">Orca · Recent sessions</string>
+  <string name="orca_recent_title">Sessions</string>
+  <string name="orca_recent_open">Open Orca to load sessions</string>
+  <string name="orca_recent_empty">No recent sessions</string>
+  <string name="orca_recent_partial">Some computers unavailable</string>
+  <string name="orca_recent_as_of">As of %1$s</string>
+  <string name="orca_recent_last">Last sync %1$s · stale</string>
+  <string name="orca_recent_refresh">Open Orca and refresh</string>
+  <string name="orca_recent_all">View all</string>
+  <string name="orca_recent_waiting">● Needs you</string>
+  <string name="orca_recent_working">Working</string>
+  <string name="orca_recent_done">Done</string>
+  <string name="orca_recent_failed">Failed</string>
+  <string name="orca_recent_idle">Idle</string>
+  <string name="orca_recent_offline">Offline</string>
+  <string name="orca_recent_stale">Last known</string>
+  <string name="orca_recent_interrupted">Interrupted</string>
+  <string name="orca_recent_unknown">Unconfirmed</string>
+</resources>

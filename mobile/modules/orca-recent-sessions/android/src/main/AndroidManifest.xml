@@ -1,0 +1,15 @@
+<manifest xmlns:android="http://schemas.android.com/apk/res/android">
+  <application>
+    <receiver
+      android:name=".RecentSessionsWidget"
+      android:label="@string/orca_recent_name"
+      android:exported="false">
+      <intent-filter>
+        <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+      </intent-filter>
+      <meta-data android:name="android.appwidget.provider" android:resource="@xml/orca_recent_widget" />
+    </receiver>
+    <service android:name=".RecentSessionsService"
+      android:permission="android.permission.BIND_REMOTEVIEWS" android:exported="false" />
+  </application>
+</manifest>

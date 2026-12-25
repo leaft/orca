@@ -14,6 +14,7 @@ import { getHostListActionSheetActions } from '../host-list-action-sheet-actions
 import { triggerError, triggerMediumImpact } from '../platform/haptics/haptics'
 import { useMobileDictationClearance } from '../dictation/mobile-dictation-host-context'
 import { useAgentListRowActions } from '../agents/use-agent-list-row-actions'
+import { useSessionWidget } from '../session-widget/use-session-widget'
 import { useOpenMobileAutomations } from '../automations/use-open-mobile-automations'
 import { spacing } from '../theme/mobile-theme'
 import { themedStyleSheet, useThemedStyles } from '../theme/themed-styles'
@@ -116,6 +117,7 @@ export function MobileHomeScreen() {
   // Stable handlers keep the memoized Feed sections and desktop rows from redrawing on every Home update.
   const { router, setHostCatalog, bots, allClients } = data
   const sessionsTab = useHomeSessionsSegment(useCallback(() => selectTab('agents'), [selectTab]))
+  const widget = useSessionWidget(data, sessionsTab.seeAllAgents, agentActions.handlers.onOpen)
   const seeAllBots = useCallback(() => selectTab('bots'), [selectTab])
   const activityTab = useHomeActivityHost(useCallback(() => selectTab('activity'), [selectTab]))
   const openHost = useCallback(
@@ -266,6 +268,8 @@ export function MobileHomeScreen() {
                   />
                 ) : id === 'agents' ? (
                   <MobileHomeAgentsTab
+                    key={widget.visit}
+                    fromWidget={widget.fromWidget}
                     data={data}
                     handlers={agentActions.handlers}
                     active={id === tab}
