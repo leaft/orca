@@ -59,11 +59,11 @@ export function useWidgetNavigation({
     if (!action || !focused || !targets || handled.current === action) {
       return
     }
-    if (presented.current !== action) {
+    const row = targets.get(action)
+    if (!row && presented.current !== action) {
       presented.current = action
       showAll()
     }
-    const row = targets.get(action)
     if (action !== 'all' && action !== 'refresh' && (!row || !widgetHostAllowed(row.hostId))) {
       return
     }

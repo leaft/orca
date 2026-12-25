@@ -3,7 +3,7 @@ import type { HomeAgentEntry } from '../worktree/catalog/home-worktree-info'
 import { widgetSessions } from './session-snapshot'
 
 it('never routes a launcher tap to a replacement conversation or exposes its prompt', () => {
-  function read(orcaSessionId: string, connected = true) {
+  function read(orcaSessionId: string | undefined, connected = true) {
     const entry: HomeAgentEntry = {
       worktreeId: '/private/folder',
       workspaceName: 'Project',
@@ -50,4 +50,7 @@ it('never routes a launcher tap to a replacement conversation or exposes its pro
   expect(JSON.stringify(first.snapshot)).not.toMatch(/sensitive|private|same-pane|old-chat/)
   expect(read('new-chat').targets.has(key)).toBe(false)
   expect(read('old-chat', false).targets.has(key)).toBe(false)
+  const legacy = read(undefined)
+  expect(legacy.snapshot.rows[0].key).toBe('all')
+  expect(legacy.targets.size).toBe(0)
 })

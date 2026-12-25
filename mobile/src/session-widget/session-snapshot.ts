@@ -1,6 +1,7 @@
 import { sha256 } from '@noble/hashes/sha256'
 import { bytesToHex } from '@noble/hashes/utils'
 import { formatAgentTypeLabel } from '../../../src/shared/agent-status/presentation/agent-type-label'
+import { explicitAgentTitle } from '../agents/agent-list-row-text'
 import {
   rowNeedsYou,
   compareText,
@@ -47,16 +48,13 @@ export function widgetSessions(
     }
     return everyRow(host.roots).map((row): WidgetSession => {
       const { agent, workspaceName } = row.entry
-      const key = sessionKey(row)
-      if (!row.stale) {
+      // Older hosts can reuse the same pane for another conversation.
+      const key = agent.orcaSessionId?.trim() ? sessionKey(row) : 'all'
+      if (!row.stale && key !== 'all') {
         targets.set(key, row)
       }
       // Agent list titles can fall back to the actual prompt. Keep that off the launcher.
-      const title =
-        agent.conversationName?.trim() ||
-        agent.displayName?.trim() ||
-        agent.taskTitle?.trim() ||
-        formatAgentTypeLabel(agent.agentType)
+      const title = explicitAgentTitle(agent) || formatAgentTypeLabel(agent.agentType)
       return {
         hostId: id,
         key,

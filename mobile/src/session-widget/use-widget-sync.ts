@@ -35,9 +35,25 @@ export function useWidgetSync(agentList: AgentListInput, enabled: boolean) {
     }
   }, [enabled])
 
+  const active = installed && enabled
+  const { hosts, hostStates, worktreeInfo, pendingActivity } = agentList
+  // Only rows without a desktop verdict age on the phone's 30-second clock.
+  const needsClock = useMemo(
+    () =>
+      active &&
+      hosts.some(({ id }) => worktreeInfo[id]?.agents?.some(({ agent }) => !agent.activity)),
+    [active, hosts, worktreeInfo]
+  )
+  const now = needsClock ? agentList.now : 0
   const sessions = useMemo(
-    () => (installed && enabled ? widgetSessions(agentList, widgetHostAllowed) : null),
-    [installed, enabled, agentList]
+    () =>
+      active
+        ? widgetSessions(
+            { hosts, hostStates, worktreeInfo, pendingActivity, now },
+            widgetHostAllowed
+          )
+        : null,
+    [active, hosts, hostStates, worktreeInfo, pendingActivity, now]
   )
 
   useEffect(() => {

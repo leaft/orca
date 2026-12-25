@@ -10,12 +10,14 @@ import type { RuntimeWorktreeAgentRow } from '../../../src/shared/worktree/catal
 import type { HomeAgentEntry } from '../worktree/catalog/home-worktree-info'
 import type { AgentStatusGroup } from './agent-list-rows'
 
+export function explicitAgentTitle(agent: RuntimeWorktreeAgentRow): string | undefined {
+  return agent.conversationName?.trim() || agent.displayName?.trim() || agent.taskTitle?.trim()
+}
+
 /** The row's name: what the conversation is called, else its task, else what it was asked. */
 export function agentListTitle(agent: RuntimeWorktreeAgentRow): string {
   return (
-    agent.conversationName?.trim() ||
-    agent.displayName?.trim() ||
-    agent.taskTitle?.trim() ||
+    explicitAgentTitle(agent) ||
     getAgentRowPrimaryText({ prompt: agent.prompt }) ||
     formatAgentTypeLabel(agent.agentType)
   )
